@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CÔNG TY TNHH MTV NẮNG XANH - Giải Pháp Cây Cảnh & Sân Vườn</title>
+    <style>
+        /* BASE STYLES & VARIABLES */
+        :root {
+            --primary-color: #2e7d32; /* Xanh lá cây thiên nhiên */
+            --primary-light: #4caf50;
+            --accent-color: #ffb300;  /* Vàng nắng ấm áp */
+            --accent-hover: #ff8f00;
+            --text-color: #333333;
+            --bg-light: #f5f7f5;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            color: var(--primary-color);
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary-color);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            color: #555;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-color);
+            background-color: rgba(46, 125, 50, 0.1);
+        }
+
+        /* PAGES MANAGER (TAB SYSTEM) */
+        .page {
+            display: none;
+            padding-top: 80px; /* Tránh bị đè bởi fixed header */
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SECTION STYLES */
+        .section-padding {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #222;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: #1b5e20;
+        }
+
+        /* --- TRANG CHỦ (INDEX) --- */
+        .banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .banner-content {
+            width: 100%;
+        }
+
+        .banner h1 {
+            font-size: 46px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .banner p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .intro-grid {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .intro-text {
+            flex: 1;
+        }
+
+        .intro-text p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        .intro-image {
+            flex: 1;
+        }
+
+        .intro-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-bottom: 6px solid var(--accent-color);
+        }
+
+        /* --- TRANG DỊCH VỤ --- */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+
+        .service-img-wrapper {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .service-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-info h3 {
+            font-size: 20px;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+
+        .service-info p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* --- TRANG LIÊN HỆ --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .info-panel {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-icon {
+            font-size: 24px;
+            color: var(--accent-color);
+            background-color: rgba(46, 125, 50, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            line-height: 1;
+        }
+
+        .info-text h4 {
+            font-size: 16px;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .info-text p {
+            color: #555;
+            font-size: 15px;
+        }
+
+        .contact-form-panel {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            outline: none;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #1b431e;
+            color: #cbd5e1;
+            padding: 40px 0 20px 0;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-about h3, .footer-links h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 18px;
+            position: relative;
+        }
+
+        .footer-about h3::after, .footer-links h3::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-color);
+            margin-top: 8px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 10px;
+            }
+            .nav-links a {
+                padding: 6px 10px;
+                font-size: 14px;
+            }
+            .banner h1 {
+                font-size: 32px;
+            }
+            .banner p {
+                font-size: 16px;
+            }
+            .intro-grid, .contact-wrapper, .footer-grid {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THANH ĐIỀU HƯỚNG CHUNG -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo-area">
+                    <span class="logo-icon">🌿</span>
+                    <span class="logo-text">NẮNG XANH</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a onclick="switchPage('home')" id="nav-home" class="active">Trang Chủ</a></li>
+                    <li><a onclick="switchPage('services')" id="nav-services">Dịch Vụ</a></li>
+                    <li><a onclick="switchPage('contact')" id="nav-contact">Liên Hệ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= TRANG CHỦ (INDEX) ================= -->
+    <div id="page-home" class="page active-page">
+        <!-- BANNER CHÍNH -->
+        <section class="banner">
+            <div class="container banner-content">
+                <h1>CÔNG TY TNHH MTV NẮNG XANH</h1>
+                <p>Mang không gian xanh tươi mát và an lành đến ngôi nhà, văn phòng và công trình của bạn. Khơi nguồn sống xanh cùng chuyên gia.</p>
+                <button class="btn" onclick="switchPage('services')">Khám Phá Dịch Vụ</button>
+            </div>
+        </section>
+
+        <!-- GIỚI THIỆU TỔNG QUAN -->
+        <section class="section-padding">
+            <div class="container">
+                <h2 class="section-title">Về Chúng Tôi</h2>
+                <div class="intro-grid">
+                    <div class="intro-text">
+                        <p><strong>Công ty TNHH MTV Nắng Xanh</strong> là đơn vị hàng đầu trong lĩnh vực cung ứng mảng xanh và thiết kế cảnh quan. Chúng tôi tin rằng mỗi cây xanh, mỗi thảm cỏ đều mang lại năng lượng tích cực và nâng tầm chất lượng không gian sống.</p>
+                        <p>Với hệ thống vườn ươm quy mô rộng lớn tại Đồng Tháp, sở hữu đa dạng chủng loại từ cây công trình bóng mát đến cây hoa cảnh nghệ thuật, Nắng Xanh cam kết đem lại các sản phẩm chất lượng cao cùng mức giá tối ưu nhất cho quý đối tác, khách hàng.</p>
+                        <button class="btn btn-secondary" onclick="switchPage('contact')">Kết Nối Với Chúng Tôi</button>
+                    </div>
+                    <div class="intro-image">
+                        <img src="https://images.unsplash.com/photo-1530736038323-0ee3b773d067?auto=format&fit=crop&w=600&q=80" alt="Không gian sân vườn xanh mát">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- ================= TRANG DỊCH VỤ ================= -->
+    <div id="page-services" class="page">
+        <section class="section-padding">
+            <div class="container">
+                <h2 class="section-title">Dịch Vụ Đột Phá Từ Nắng Xanh</h2>
+                <p style="text-align: center; max-width: 700px; margin: -20px auto 40px auto; color: #666;">Chúng tôi mang đến trọn gói các giải pháp toàn diện về cây xanh và cảnh quan, đáp ứng mọi quy mô dự án từ nhà phố đến đô thị.</p>
+                
+                <div class="services-container">
+                    <!-- Dịch vụ 1 -->
+                    <div class="service-card">
+                        <div class="service-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1508193638397-1c4234db14d8?auto=format&fit=crop&w=500&q=80" alt="Cây công trình">
+                        </div>
+                        <div class="service-info">
+                            <h3>Cung Cấp Cây Công Trình</h3>
+                            <p>Phân phối số lượng lớn các loại cây bóng mát, cây đại thụ, cây đô thị có sức sống tốt, tạo lập cảnh quan xanh nhanh chóng cho các dự án khu dân cư, đường phố, nhà máy.</p>
+                            <button class="btn btn-secondary" style="padding: 8px 20px; font-size: 14px;" onclick="switchPage('contact')">Nhận Báo Giá</button>
+                        </div>
+                    </div>
+
+                    <!-- Dịch vụ 2 -->
+                    <div class="service-card">
+                        <div class="service-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&w=500&q=80" alt="Cây cảnh quan">
+                        </div>
+                        <div class="service-info">
+                            <h3>Cây Cảnh Quan Cao Cấp</h3>
+                            <p>Tuyển chọn các loại cây bụi, cây hoa màu sắc, cây tạo dáng nghệ thuật phù hợp cho khuôn viên biệt thự, quán cà phê, resort, mang lại tính thẩm mỹ cao tuyệt đối.</p>
+                            <button class="btn btn-secondary" style="padding: 8px 20px; font-size: 14px;" onclick="switchPage('contact')">Xem Danh Mục</button>
+                        </div>
+                    </div>
+
+                    <!-- Dịch vụ 3 -->
+                    <div class="service-card">
+                        <div class="service-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?auto=format&fit=crop&w=500&q=80" alt="Giải pháp sân vườn">
+                        </div>
+                        <div class="service-info">
+                            <h3>Giải Pháp Sân Vườn Toàn Diện</h3>
+                            <p>Tư vấn, lên ý tưởng thiết kế và thi công tiểu cảnh sân vườn, hồ cá koi, hòn non bộ, ban công chung cư... Biến không gian trống thành nơi thư giãn lý tưởng.</p>
+                            <button class="btn btn-secondary" style="padding: 8px 20px; font-size: 14px;" onclick="switchPage('contact')">Tư Vấn Miễn Phí</button>
+                        </div>
+                    </div>
+
+                    <!-- Dịch vụ 4 -->
+                    <div class="service-card">
+                        <div class="service-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1557429287-b2e26467fc2b?auto=format&fit=crop&w=500&q=80" alt="Chăm sóc cây cảnh">
+                        </div>
+                        <div class="service-info">
+                            <h3>Chăm Sóc Cây Cảnh Định Kỳ</h3>
+                            <p>Dịch vụ cắt tỉa, bón phân, xử lý sâu bệnh, duy trì và bảo dưỡng thảm cỏ chuyên nghiệp giúp khuôn viên của bạn luôn giữ được vẻ đẹp xanh mướt ban đầu.</p>
+                            <button class="btn btn-secondary" style="padding: 8px 20px; font-size: 14px;" onclick="switchPage('contact')">Đăng Ký Lịch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- ================= TRANG LIÊN HỆ ================= -->
+    <div id="page-contact" class="page">
+        <section class="section-padding">
+            <div class="container">
+                <h2 class="section-title">Kết Nối Với Nắng Xanh</h2>
+                
+                <div class="contact-wrapper">
+                    <!-- Thông tin chi tiết -->
+                    <div class="info-panel">
+                        <h3 style="color: var(--primary-color); margin-bottom: 25px; font-size: 22px;">Thông Tin Văn Phòng & Vườn Ươm</h3>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-text">
+                                <h4>Trụ sở chính</h4>
+                                <p>389/18/12 Đường Lê Văn Khương, Phường Tân Thới Hiệp, Quận 12, TP. Hồ Chí Minh</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">🏡</div>
+                            <div class="info-text">
+                                <h4>Hệ thống Vườn ươm</h4>
+                                <p>KDC Vĩnh Thạnh, xã Lấp Vò, tỉnh Đồng Tháp</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div class="info-text">
+                                <h4>Hotline / Zalo</h4>
+                                <p style="font-weight: bold; font-size: 18px; color: var(--primary-color)">0702.925.556</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">✉️</div>
+                            <div class="info-text">
+                                <h4>Hòm thư điện tử</h4>
+                                <p>nangxanhgls@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">⏰</div>
+                            <div class="info-text">
+                                <h4>Thời gian hoạt động</h4>
+                                <p>Thứ 2 - Chủ Nhật (Từ 7:00 đến 18:00)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Khung gửi Form liên hệ -->
+                    <div class="contact-form-panel">
+                        <h3 style="color: var(--primary-color); margin-bottom: 25px; font-size: 22px;">Gửi Yêu Cầu Tư Vấn</h3>
+                        <form onsubmit="alert('Cảm ơn bạn! Yêu cầu của bạn đã được gửi đến Công Ty Nắng Xanh. Chúng tôi sẽ gọi lại trong vòng 15 phút.'); return false;">
+                            <div class="form-group">
+                                <label>Họ và Tên khách hàng *</label>
+                                <input type="text" placeholder="Nhập họ và tên của bạn" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Số điện thoại liên hệ *</label>
+                                <input type="tel" placeholder="Nhập số điện thoại để Nắng Xanh gọi lại" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Nội dung cần tư vấn</label>
+                                <textarea rows="4" placeholder="Ví dụ: Tôi muốn báo giá thi công sân vườn, mua cây công trình..."></textarea>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%;">Gửi Thông Tin Ngay</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- FOOTER CHUNG -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3 style="font-size: 16px;">CÔNG TY TNHH MTV NẮNG XANH</h3>
+                    <p style="font-size: 14px; color: #94a3b8; margin-bottom: 10px;">Chuyên cây công trình, cây cảnh quan, giải pháp thiết kế thi công sân vườn, bảo dưỡng mảng xanh chuyên nghiệp.</p>
+                    <p style="font-size: 13px; color: #94a3b8;">Văn phòng: Lê Văn Khương, Tân Thới Hiệp, TP.HCM</p>
+                    <p style="font-size: 13px; color: #94a3b8;">Vườn ươm: Lấp Vò, Đồng Tháp</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Liên kết nhanh</h3>
+                    <ul>
+                        <li><a onclick="switchPage('home')">Trang Chủ</a></li>
+                        <li><a onclick="switchPage('services')">Dịch Vụ Cảnh Quan</a></li>
+                        <li><a onclick="switchPage('contact')">Liên Hệ Báo Giá</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CÔNG TY TNHH MTV NẮNG XANH. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT ĐIỀU HƯỚNG CHUYỂN TRANG MƯỢT MÀ -->
+    <script>
+        function switchPage(pageId) {
+            // Ẩn tất cả các trang
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active-page');
+            });
+
+            // Gỡ bỏ class active ở các nút menu
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Hiển thị trang được chọn
+            document.getElementById('page-' + pageId).classList.add('active-page');
+            
+            // Kích hoạt class active cho nút menu tương ứng
+            document.getElementById('nav-' + pageId).classList.add('active');
+
+            // Cuộn lên đầu trang mượt mà
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
